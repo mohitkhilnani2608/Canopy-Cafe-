@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    background-color: #1E3A2F;
+  }
+  
+  body {
+    background-color: #1E3A2F;
+    color: #E8DFC8;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #14271F;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D4B483;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #E6D0AC;
+  }
+}
+
+/* Glassmorphism Classes */
+.glass {
+  background: rgba(30, 58, 47, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(232, 223, 200, 0.15);
+}
+
+.glass-dark {
+  background: rgba(20, 39, 31, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(232, 223, 200, 0.08);
+}
+
+.glass-light {
+  background: rgba(232, 223, 200, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(232, 223, 200, 0.25);
+}
+
+.glass-gold {
+  background: rgba(212, 180, 131, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 180, 131, 0.3);
+}
+
+/* Botanical Illustrations & Decorative Overlays */
+.wood-texture {
+  background-color: #5C4033;
+  background-image: repeating-linear-gradient(45deg, rgba(20, 10, 5, 0.1) 0px, rgba(20, 10, 5, 0.1) 2px, transparent 2px, transparent 10px);
+}
+
+.stone-texture {
+  background-color: #2E3330;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0), radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 0);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes float-slow {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-25px) rotate(-4deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes sway {
+  0% { transform: rotate(-2deg); }
+  50% { transform: rotate(3deg); }
+  100% { transform: rotate(-2deg); }
+}
+
+@keyframes grow-tree {
+  0% { transform: scale(0.2) translateY(50px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes light-glow {
+  0%, 100% { opacity: 0.3; filter: drop-shadow(0 0 5px rgba(212, 180, 131, 0.3)); }
+  50% { opacity: 0.9; filter: drop-shadow(0 0 15px rgba(212, 180, 131, 0.7)); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 10s ease-in-out infinite;
+}
+
+.animate-sway {
+  animation: sway 8s ease-in-out infinite;
+}
+
+.animate-grow-tree {
+  animation: grow-tree 3.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-glow {
+  animation: light-glow 3s ease-in-out infinite;
+}
+
+/* Ambient dynamic background filters */
+.morning-bg {
+  background: linear-gradient(135deg, #1E3A2F 0%, #2D5646 60%, #467660 100%);
+}
+
+.afternoon-bg {
+  background: linear-gradient(135deg, #1A3329 0%, #234537 50%, #5E483A 100%);
+}
+
+.evening-bg {
+  background: linear-gradient(135deg, #10211A 0%, #1A362B 50%, #40291D 100%);
+}
+
+.night-bg {
+  background: linear-gradient(135deg, #091310 0%, #10231C 70%, #1A120E 100%);
+}
+
+/* Custom radial glows for ambient lighting */
+.ambient-glow-morning {
+  background: radial-gradient(circle at 80% 20%, rgba(212, 180, 131, 0.15) 0%, transparent 60%);
+}
+
+.ambient-glow-afternoon {
+  background: radial-gradient(circle at 50% 10%, rgba(232, 223, 200, 0.12) 0%, transparent 70%);
+}
+
+.ambient-glow-evening {
+  background: radial-gradient(circle at 10% 20%, rgba(212, 180, 131, 0.1) 0%, rgba(92, 64, 51, 0.15) 50%, transparent 80%);
+}
+
+.ambient-glow-night {
+  background: radial-gradient(circle at 30% 80%, rgba(30, 58, 47, 0.4) 0%, rgba(20, 10, 5, 0.2) 60%, transparent 90%);
+}
+
+/* Magnetic Hover Transitions */
+.btn-premium {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(212, 180, 131, 0.4);
+}
+
+.btn-premium::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  height: 120%;
+  background: rgba(212, 180, 131, 0.15);
+  transform: translate(-50%, -50%) scale3d(0, 0, 1);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.btn-premium:hover::before {
+  transform: translate(-50%, -50%) scale3d(1, 1, 1);
+}
+
+.btn-premium:hover {
+  border-color: #D4B483;
+  box-shadow: 0 0 20px rgba(212, 180, 131, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Custom botanical line drawing graphics using mask */
+.botanical-mask {
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  mask-position: center;
+}
